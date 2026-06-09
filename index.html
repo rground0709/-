@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>자운고등학교 급식 정보 — NEIS 실시간 서비스</title>
+  <meta name="description" content="공식 NEIS Open API 기반 서울 자운고등학교 실시간 급식 식단표. 일자별 메뉴, 칼로리, 영양성분, 원산지, 19가지 알레르기 유발물질 개인 맞춤 경고 제공.">
+  <meta name="keywords" content="자운고등학교, 자운고 급식, 자운고 식단, NEIS 급식, 학교 급식 알레르기, 서울 자운고">
+  <meta property="og:title" content="자운고등학교 급식 정보">
+  <meta property="og:description" content="NEIS 실시간 연동 급식 식단표 서비스">
+  <!-- Pretendard -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" as="style" crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+
+  <!-- ── 헤더 ── -->
+  <header class="app-header">
+    <div class="header-logo">
+      <div class="school-emblem" aria-hidden="true">
+        <svg viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="38" fill="none" stroke="currentColor" stroke-width="3.5"/>
+          <polygon points="40,10 62,28 62,62 18,62 18,28" fill="currentColor" opacity="0.12"/>
+          <polygon points="40,10 62,28 62,62 18,62 18,28" fill="none" stroke="currentColor" stroke-width="3"/>
+          <line x1="40" y1="10" x2="40" y2="62" stroke="currentColor" stroke-width="2.5"/>
+          <line x1="18" y1="42" x2="62" y2="42" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="40" cy="35" r="5" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="header-text">
+        <h1>서울 자운고등학교</h1>
+        <p class="subtitle">
+          <span class="neis-badge">NEIS</span>
+          실시간 급식 정보 서비스
+        </p>
+      </div>
+    </div>
+    <button id="theme-toggle" aria-label="다크 모드 전환">
+      <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+      <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- ── 날짜 네비게이션 ── -->
+  <section class="date-navigation" aria-label="날짜 이동">
+    <div class="quick-nav">
+      <button id="btn-today"    class="btn-secondary">오늘</button>
+      <button id="btn-tomorrow" class="btn-secondary">내일</button>
+      <button id="btn-monday"   class="btn-secondary">이번 주 월요일</button>
+    </div>
+    <div class="main-date-picker card">
+      <button id="btn-prev" class="btn-icon" aria-label="이전 날짜">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
+
+      <div class="calendar-input-wrapper">
+        <button id="btn-calendar" class="btn-date" aria-label="날짜 선택">
+          <svg class="cal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8"  y1="2" x2="8"  y2="6"/>
+            <line x1="3"  y1="10" x2="21" y2="10"/>
+          </svg>
+          <span id="date-text">불러오는 중...</span>
+        </button>
+        <input type="date" id="date-picker" aria-label="날짜 직접 선택">
+      </div>
+
+      <button id="btn-next" class="btn-icon" aria-label="다음 날짜">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ── 본문 ── -->
+  <main class="main-content">
+
+    <!-- 알레르기 설정 패널 -->
+    <section class="allergen-panel card" aria-labelledby="allergen-title">
+      <div class="panel-header" id="allergen-toggle" role="button" aria-expanded="false" tabindex="0">
+        <div class="panel-title-wrapper">
+          <svg class="warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <h2 id="allergen-title">나의 알레르기 설정</h2>
+          <span class="active-count-badge" id="allergen-count">설정 안 됨</span>
+        </div>
+        <button class="btn-text-toggle" aria-label="알레르기 패널 열고 닫기" tabindex="-1">
+          <span class="toggle-text">펼치기</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="panel-body" id="allergen-list-container">
+        <p class="panel-description">
+          해당하는 알레르기 유발 식재료를 선택하면,
+          그 성분이 포함된 메뉴에 <strong>경고 표시</strong>가 나타납니다.
+          설정은 브라우저에 자동 저장됩니다.
+        </p>
+        <div class="allergen-grid" id="allergen-grid">
+          <!-- JS로 채워짐 -->
+        </div>
+        <div class="panel-actions">
+          <button id="btn-clear-allergens" class="btn-secondary btn-sm">전체 해제</button>
+          <button id="btn-close-allergens" class="btn-primary btn-sm">설정 완료</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 급식 카드 영역 -->
+    <section class="meal-display-section" aria-live="polite" aria-label="급식 정보">
+
+      <!-- ① 메인 급식 카드 -->
+      <div class="meal-card card" id="meal-card-lunch" style="display:none;">
+        <div class="meal-header">
+          <div class="meal-type">
+            <span class="meal-badge">중식</span>
+            <span class="school-type-text">자운고등학교 학교급식</span>
+          </div>
+          <div class="meal-meta">
+            <span class="calorie-tag" id="meal-calories">— Kcal</span>
+            <span class="portion-tag" id="portion-info"></span>
+          </div>
+        </div>
+
+        <div class="meal-body">
+          <h3 class="section-title">오늘의 메뉴</h3>
+          <ul class="dish-list" id="dish-list"></ul>
+        </div>
+
+        <div class="meal-details-tabs">
+          <button class="detail-tab active" data-target="tab-nutrition">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            영양성분
+          </button>
+          <button class="detail-tab" data-target="tab-origins">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            원산지 정보
+          </button>
+        </div>
+
+        <div class="meal-details-content">
+          <div class="detail-pane active" id="tab-nutrition">
+            <div class="nutrition-grid" id="nutrition-grid"></div>
+          </div>
+          <div class="detail-pane" id="tab-origins">
+            <div class="origin-list" id="origin-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ② 로딩 상태 -->
+      <div class="loading-state card" id="meal-loading-state" style="display:none;">
+        <div class="spinner"></div>
+        <p>NEIS 실시간 급식 정보를 불러오는 중입니다...</p>
+      </div>
+
+      <!-- ③ 급식 없음 -->
+      <div class="empty-state card" id="meal-empty-state" style="display:none;">
+        <div class="state-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+            <line x1="9"  y1="9"  x2="9.01"  y2="9"  stroke-width="3"/>
+            <line x1="15" y1="9"  x2="15.01" y2="9"  stroke-width="3"/>
+          </svg>
+        </div>
+        <h3>등록된 급식 정보가 없습니다</h3>
+        <p>주말 · 공휴일 · 방학 기간에는 급식이 운영되지 않습니다.<br>다른 날짜를 선택하거나, 아래 버튼으로 가장 가까운 평일을 찾아보세요.</p>
+        <button id="btn-next-weekday" class="btn-primary">가까운 평일 급식 보기</button>
+      </div>
+
+      <!-- ④ 오류 -->
+      <div class="error-state card" id="meal-error-state" style="display:none;">
+        <div class="state-icon error">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86"/>
+            <line x1="12" y1="8"  x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <h3>급식 정보를 불러오지 못했습니다</h3>
+        <p id="error-message">네트워크 연결 상태를 확인하고 다시 시도해주세요.</p>
+        <button id="btn-retry" class="btn-primary">다시 시도</button>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ── 푸터 ── -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span class="footer-logo">자운고 급식 정보</span>
+      <span class="footer-divider">·</span>
+      <span>교육부 나이스(NEIS) Open API 실시간 연동</span>
+    </div>
+    <p class="footer-copy">&copy; 2026 Seoul Jawoon High School Meal Service</p>
+  </footer>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>

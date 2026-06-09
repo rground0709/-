@@ -1,0 +1,790 @@
+/* ============================================================
+   서울 자운고등학교 급식 정보 서비스 — 메인 스타일시트
+   Premium Design System v2.0
+   ============================================================ */
+
+/* ── 디자인 토큰 (라이트 테마) ── */
+:root {
+  /* 색상 */
+  --bg-app:          hsl(220, 22%, 96%);
+  --bg-card:         hsl(0, 0%, 100%);
+  --bg-card-hover:   hsl(220, 20%, 98%);
+  --bg-input:        hsl(220, 18%, 94%);
+  --border:          hsl(220, 15%, 88%);
+  --border-focus:    hsl(225, 75%, 62%);
+
+  --text-primary:    hsl(222, 32%, 14%);
+  --text-secondary:  hsl(220, 14%, 46%);
+  --text-inverse:    hsl(0, 0%, 100%);
+
+  --primary:         hsl(225, 75%, 56%);
+  --primary-dark:    hsl(225, 75%, 48%);
+  --primary-soft:    hsl(225, 70%, 94%);
+
+  --alert:           hsl(2, 80%, 56%);
+  --alert-soft:      hsl(2, 90%, 96%);
+  --alert-border:    hsl(2, 70%, 82%);
+
+  --success:         hsl(152, 60%, 40%);
+  --success-soft:    hsl(152, 50%, 93%);
+
+  --cal-color:       hsl(28, 90%, 52%);
+  --cal-soft:        hsl(28, 90%, 94%);
+
+  /* 그림자 */
+  --shadow-xs: 0 1px 3px rgba(20,30,60,.06);
+  --shadow-sm: 0 3px 10px rgba(20,30,60,.08);
+  --shadow-md: 0 8px 24px rgba(20,30,60,.10);
+  --shadow-lg: 0 16px 48px rgba(20,30,60,.13);
+
+  /* 반경 */
+  --r-sm: 8px;
+  --r-md: 16px;
+  --r-lg: 24px;
+
+  /* 타이포 */
+  --font: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* 전환 */
+  --ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --t:    0.25s var(--ease);
+  --t-slow: 0.4s var(--ease);
+}
+
+/* ── 다크 테마 ── */
+body.dark-mode {
+  --bg-app:          hsl(222, 25%, 9%);
+  --bg-card:         hsl(222, 22%, 14%);
+  --bg-card-hover:   hsl(222, 22%, 17%);
+  --bg-input:        hsl(222, 20%, 18%);
+  --border:          hsl(222, 18%, 22%);
+  --border-focus:    hsl(225, 80%, 65%);
+
+  --text-primary:    hsl(210, 18%, 93%);
+  --text-secondary:  hsl(215, 12%, 62%);
+
+  --primary:         hsl(225, 80%, 65%);
+  --primary-dark:    hsl(225, 80%, 72%);
+  --primary-soft:    hsl(225, 35%, 20%);
+
+  --alert:           hsl(2, 80%, 65%);
+  --alert-soft:      hsl(2, 40%, 18%);
+  --alert-border:    hsl(2, 50%, 30%);
+
+  --success:         hsl(152, 55%, 48%);
+  --success-soft:    hsl(152, 30%, 16%);
+
+  --cal-color:       hsl(28, 88%, 60%);
+  --cal-soft:        hsl(28, 45%, 18%);
+
+  --shadow-xs: 0 1px 3px rgba(0,0,0,.25);
+  --shadow-sm: 0 3px 10px rgba(0,0,0,.30);
+  --shadow-md: 0 8px 24px rgba(0,0,0,.38);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,.48);
+}
+
+/* ── 리셋 & 기본 ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg-app);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 28px 16px 48px;
+  transition: background var(--t-slow), color var(--t-slow);
+}
+
+.app-container {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ── 공용 카드 ── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
+  transition: background var(--t-slow), border-color var(--t-slow), box-shadow var(--t);
+}
+.card:hover { box-shadow: var(--shadow-lg); }
+
+/* ── 헤더 ── */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 2px;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.school-emblem {
+  width: 52px;
+  height: 52px;
+  color: var(--primary);
+  flex-shrink: 0;
+  transition: transform var(--t);
+}
+.school-emblem:hover { transform: rotate(8deg) scale(1.05); }
+
+.header-text h1 {
+  font-size: clamp(1.2rem, 4vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.subtitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.neis-badge {
+  background: var(--primary);
+  color: var(--text-inverse);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+/* 테마 토글 */
+#theme-toggle {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: var(--t);
+  flex-shrink: 0;
+}
+#theme-toggle:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+#theme-toggle svg   { width: 20px; height: 20px; }
+
+body:not(.dark-mode) .sun-icon  { display: none; }
+body:not(.dark-mode) .moon-icon { display: block; }
+body.dark-mode .sun-icon        { display: block; }
+body.dark-mode .moon-icon       { display: none; }
+
+/* ── 날짜 네비게이션 ── */
+.date-navigation { display: flex; flex-direction: column; gap: 10px; }
+
+.quick-nav { display: flex; gap: 8px; }
+.quick-nav button { flex: 1; }
+
+.main-date-picker {
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  gap: 4px;
+}
+
+.calendar-input-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-date {
+  background: transparent;
+  border: none;
+  font-family: var(--font);
+  font-size: clamp(0.95rem, 3vw, 1.1rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+  transition: var(--t);
+  width: 100%;
+  justify-content: center;
+}
+.btn-date:hover { background: var(--bg-input); color: var(--primary); }
+.btn-date .cal-icon { width: 17px; height: 17px; color: var(--text-secondary); flex-shrink: 0; }
+.btn-date:hover .cal-icon { color: var(--primary); }
+
+#date-picker {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── 공용 버튼 ── */
+.btn-primary, .btn-secondary, .btn-icon {
+  font-family: var(--font);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 600;
+  transition: var(--t);
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--text-inverse);
+  border: none;
+  padding: 12px 22px;
+  font-size: 0.9rem;
+}
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  padding: 9px 14px;
+  font-size: 0.875rem;
+  box-shadow: var(--shadow-xs);
+}
+.btn-secondary:hover { background: var(--bg-input); border-color: var(--border-focus); }
+
+/* 오늘 버튼 활성 상태 */
+.btn-today-active {
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+.btn-icon {
+  background: transparent;
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+.btn-icon:hover { background: var(--bg-input); color: var(--primary); }
+.btn-icon svg   { width: 20px; height: 20px; }
+
+.btn-sm { font-size: 0.82rem; padding: 8px 14px; }
+
+/* ── 알레르기 패널 ── */
+.allergen-panel { padding: 0; overflow: hidden; }
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--t);
+  border-radius: var(--r-md) var(--r-md) 0 0;
+}
+.panel-header:hover { background: var(--bg-card-hover); }
+
+.panel-title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+.warning-icon { width: 20px; height: 20px; color: var(--alert); flex-shrink: 0; }
+
+.panel-title-wrapper h2 { font-size: 1rem; font-weight: 700; }
+
+.active-count-badge {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 20px;
+  transition: var(--t);
+}
+
+.btn-text-toggle {
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.chevron-icon { width: 16px; height: 16px; transition: transform 0.3s var(--ease); }
+.panel-header[aria-expanded="true"] .chevron-icon { transform: rotate(180deg); }
+
+.panel-body {
+  display: none;
+  border-top: 1px solid var(--border);
+  padding: 20px 22px 22px;
+  animation: slideDown 0.28s var(--ease);
+}
+.panel-body.open { display: block; }
+
+.panel-description {
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  line-height: 1.55;
+}
+
+/* 알레르기 그리드 */
+.allergen-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+  margin-bottom: 18px;
+}
+@media (max-width: 520px) { .allergen-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 380px) { .allergen-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.allergen-item { position: relative; }
+.allergen-item input[type=checkbox] {
+  position: absolute; opacity: 0; width: 0; height: 0;
+}
+.allergen-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 8px 4px;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  text-align: center;
+  transition: var(--t);
+  line-height: 1.2;
+}
+.al-num {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border-radius: 4px;
+  padding: 0px 4px;
+  min-width: 18px;
+  text-align: center;
+}
+.allergen-item:hover .allergen-label          { border-color: var(--primary); background: var(--primary-soft); }
+.allergen-item input:checked + .allergen-label {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--text-inverse);
+  font-weight: 700;
+}
+.allergen-item input:checked + .allergen-label .al-num {
+  background: rgba(255,255,255,0.25);
+  color: var(--text-inverse);
+}
+
+.panel-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+/* ── 급식 카드 ── */
+.meal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+}
+
+.meal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 22px 24px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.meal-type { display: flex; flex-direction: column; gap: 5px; }
+
+.meal-badge {
+  align-self: flex-start;
+  background: var(--primary);
+  color: var(--text-inverse);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 5px;
+  letter-spacing: 0.06em;
+}
+
+.school-type-text { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+
+.meal-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.calorie-tag {
+  background: var(--cal-soft);
+  color: var(--cal-color);
+  border: 1px solid hsl(28, 70%, 82%);
+  padding: 6px 14px;
+  border-radius: 24px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  transition: var(--t);
+}
+body.dark-mode .calorie-tag { border-color: hsl(28, 40%, 30%); }
+
+.portion-tag {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.portion-tag:not(:empty)::before { content: '👥 '; }
+
+/* 메뉴 본문 */
+.meal-body {
+  padding: 20px 24px 4px;
+}
+
+.section-title {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-secondary);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/* 메뉴 목록 */
+.dish-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+.dish-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  transition: var(--t);
+  animation: dishIn 0.35s var(--ease) both;
+}
+.dish-item:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  transform: translateX(3px);
+}
+
+/* 알레르기 경고 상태 */
+.dish-item.allergen-warning {
+  background: var(--alert-soft);
+  border-color: var(--alert-border);
+}
+.dish-item.allergen-warning:hover { border-color: var(--alert); }
+.dish-item.allergen-warning .dish-name { color: var(--alert); font-weight: 700; }
+
+.dish-info { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 0; }
+
+.dish-name {
+  font-size: 0.975rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.dish-allergens-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+
+.allergen-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  transition: var(--t);
+}
+/* 사용자 설정 알레르기 태그 강조 */
+.allergen-tag.allergen-tag-active {
+  background: var(--alert);
+  color: white;
+  border-color: var(--alert);
+}
+
+/* 경고 뱃지 */
+.dish-warning-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--alert);
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 20px;
+  margin-left: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  animation: pulse 2.5s ease infinite;
+}
+.dish-warning-badge svg { width: 11px; height: 11px; fill: white; flex-shrink: 0; }
+
+/* ── 상세 탭 ── */
+.meal-details-tabs {
+  display: flex;
+  gap: 0;
+  border-top: 1px solid var(--border);
+  margin-top: 20px;
+  padding: 0 24px;
+}
+
+.detail-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  border-bottom: 2.5px solid transparent;
+  padding: 12px 4px;
+  margin-right: 20px;
+  font-family: var(--font);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--t);
+}
+.detail-tab:hover { color: var(--primary); }
+.detail-tab.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+.detail-tab svg { opacity: 0.7; }
+.detail-tab.active svg { opacity: 1; }
+
+.meal-details-content { padding: 16px 24px 24px; }
+
+.detail-pane { display: none; }
+.detail-pane.active { display: block; animation: fadeUp 0.28s var(--ease); }
+
+/* 영양성분 그리드 */
+.nutrition-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+@media (max-width: 460px) { .nutrition-grid { grid-template-columns: 1fr; } }
+
+.nutrition-item {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  padding: 11px 14px;
+  border-radius: var(--r-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.nut-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.nut-label { font-size: 0.8rem; color: var(--text-secondary); font-weight: 600; }
+.nut-val   { font-size: 0.85rem; font-weight: 700; color: var(--text-primary); }
+
+.progress-bar-wrapper {
+  height: 6px;
+  background: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), hsl(255, 80%, 65%));
+  border-radius: 10px;
+  width: 0%;
+  transition: width 1.1s cubic-bezier(0.1, 0.85, 0.25, 1);
+}
+
+/* 원산지 목록 */
+.origin-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+@media (max-width: 460px) { .origin-list { grid-template-columns: 1fr; } }
+
+.origin-item {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 9px 13px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+.orig-name    { font-size: 0.82rem; font-weight: 600; color: var(--text-primary); }
+.orig-country { font-size: 0.8rem; color: var(--text-secondary); text-align: right; }
+
+/* ── 로딩 / 빈 / 오류 상태 ── */
+.loading-state, .empty-state, .error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 52px 24px;
+}
+
+.state-icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-input);
+  border-radius: 50%;
+  color: var(--text-secondary);
+}
+.state-icon svg { width: 30px; height: 30px; }
+.state-icon.error { background: var(--alert-soft); color: var(--alert); }
+
+.empty-state h3, .error-state h3 { font-size: 1.1rem; font-weight: 700; }
+.empty-state p,  .error-state p  {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  max-width: 300px;
+  line-height: 1.6;
+}
+
+/* 로딩 스피너 */
+.spinner {
+  width: 42px; height: 42px;
+  border: 4px solid var(--bg-input);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+.loading-state p { font-size: 0.875rem; color: var(--text-secondary); }
+
+/* ── 푸터 ── */
+.app-footer {
+  padding: 20px 4px 4px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+}
+.footer-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.footer-logo {
+  font-weight: 800;
+  color: var(--primary);
+}
+.footer-divider { opacity: 0.4; }
+.footer-copy {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+/* ── 애니메이션 ── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(214,55,55,.4); }
+  70%  { box-shadow: 0 0 0 7px rgba(214,55,55,0); }
+  100% { box-shadow: 0 0 0 0 rgba(214,55,55,0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dishIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.slide-in-animation {
+  animation: slideIn 0.35s var(--ease) both;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── 반응형 ── */
+@media (max-width: 480px) {
+  body { padding: 16px 12px 36px; }
+  .app-container { gap: 14px; }
+  .meal-header { flex-direction: column; gap: 12px; }
+  .meal-meta { align-items: flex-start; flex-direction: row; gap: 10px; }
+  .quick-nav button { font-size: 0.8rem; padding: 8px 10px; }
+  .meal-body, .meal-details-content { padding-left: 16px; padding-right: 16px; }
+  .meal-details-tabs { padding: 0 16px; }
+  .panel-header { padding: 16px 16px; }
+  .panel-body { padding: 16px 16px 18px; }
+}
+
+@media (max-width: 360px) {
+  .school-type-text { font-size: 1rem; }
+  .detail-tab { font-size: 0.82rem; margin-right: 14px; }
+}
